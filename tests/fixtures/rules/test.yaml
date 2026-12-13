@@ -1,0 +1,23 @@
+lists:
+  - list: shells
+    items: ["bash", "sh"]
+
+macros:
+  - macro: root
+    expr: euid == 0
+
+bprm_check:
+  enabled: true
+  sandbox:
+    enabled: false
+  rules:
+    - rule: TestRule
+      scope: name in shells
+      event: euid == 0
+
+file_open:
+  enabled: true
+  rules:
+    - rule: AnotherRule
+      scope: path == /etc/shadow
+      event: true

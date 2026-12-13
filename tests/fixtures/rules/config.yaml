@@ -1,0 +1,5 @@
+file_open:
+  rules:
+    - rule: IgnoredConfigRule
+      scope: true
+      event: true
